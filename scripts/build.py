@@ -1,9 +1,10 @@
 from pathlib import Path
 from html import escape as e
-import sys,json,re
+import sys,json,re,hashlib
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from content import PAGES,DESTINATIONS,SOURCES,SERVICES,TYPES,BLOG,DATE
 ROOT=Path(__file__).resolve().parents[1];DOCS=ROOT/'docs';BASE='https://mirkhel1380.github.io/arad-visa/'
+ASSET_VERSION=hashlib.sha256(((DOCS/'styles.css').read_text()+(DOCS/'app.js').read_text()+json.dumps({k:d['name'] for k,d in DESTINATIONS.items()},ensure_ascii=False)).encode()).hexdigest()[:12]
 WA='https://wa.me/989124775761'
 def icon(name):
  paths={
@@ -45,7 +46,7 @@ def contactform():
 ROOT_REL='./'
 def head(title,desc,slug,pre):
  url=BASE+(slug+'/' if slug else '')
- return f'''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} | آراد ویزا</title><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#102c50"><link rel="canonical" href="{url}"><meta property="og:locale" content="fa_IR"><meta property="og:type" content="website"><meta property="og:title" content="{e(title,quote=True)}"><meta property="og:description" content="{e(desc,quote=True)}"><meta property="og:url" content="{url}"><link rel="icon" type="image/svg+xml" href="{pre}assets/brand-mark.svg"><link rel="preload" href="{pre}assets/Vazirmatn.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="{pre}styles.css"><script src="{pre}destination-data.js" defer></script><script src="{pre}app.js" defer></script></head><body><a class="skip-link" href="#main">رفتن به محتوای اصلی</a>'''
+ return f'''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} | آراد ویزا</title><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#102c50"><link rel="canonical" href="{url}"><meta property="og:locale" content="fa_IR"><meta property="og:type" content="website"><meta property="og:title" content="{e(title,quote=True)}"><meta property="og:description" content="{e(desc,quote=True)}"><meta property="og:url" content="{url}"><link rel="icon" type="image/svg+xml" href="{pre}assets/brand-mark.svg"><link rel="preload" href="{pre}assets/Vazirmatn.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="{pre}styles.css?v={ASSET_VERSION}"><script src="{pre}destination-data.js?v={ASSET_VERSION}" defer></script><script src="{pre}app.js?v={ASSET_VERSION}" data-arad-app defer></script></head><body><a class="skip-link" href="#main">رفتن به محتوای اصلی</a>'''
 def dialog():
  return '<dialog id="action-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><form method="dialog"><button class="close-dialog" aria-label="بستن" type="submit">×</button></form></div><div id="dialog-body"></div></dialog>'
 def home():

@@ -1,4 +1,4 @@
-const appScript = document.querySelector('script[src$="app.js"]');
+const appScript = document.querySelector('script[data-arad-app]');
 const rootURL = new URL('.', appScript.src);
 const siteHeader = document.querySelector('[data-header]');
 const menuButton = siteHeader.querySelector('.menu-toggle');
