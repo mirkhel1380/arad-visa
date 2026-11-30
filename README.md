@@ -10,7 +10,7 @@ Edit original Persian content in `content.py`, shared templates and the homepage
 
 ## Content and sources
 
-The six destination guides cover UAE, Schengen, UK, Canada, China and India. Each guide links to official sources and displays its editorial review date. Guides explain the limits of general information and distinguish it from a particular application. No approval guarantees, automatic eligibility decisions, fixed agency prices, fabricated credentials or customer testimonials are included.
+The thirteen destination guides cover UAE, Schengen, UK, Canada, China, India, Australia, Turkey, Netherlands, Germany, Portugal, France and Brazil. Additional destination content is maintained in destinations_extra.py. The destination picker is generated from the same data as the guides. Turkey guidance explains the short-visit visa exemption for Iranian passport holders. Each guide links to official sources and displays its editorial review date. Guides explain the limits of general information and distinguish it from a particular application. No approval guarantees, automatic eligibility decisions, fixed agency prices, fabricated credentials or customer testimonials are included.
 
 The user confirmed the audience is Iranian. Actual agency service availability by destination has not yet been supplied; destination listings are information guides, with service scope to be confirmed before ordering.
 

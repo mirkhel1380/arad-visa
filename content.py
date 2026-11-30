@@ -56,6 +56,10 @@ DESTINATIONS = {
  ('هزینه و وعده‌های فوری','هزینه و شرایط روز را در همان مسیر رسمی بررسی کنید. درگاه هند درباره واسطه‌ها و ادعاهای خدمات فوری یا اکسپرس هشدار دارد. مبلغ پرداختی را همراه شرح دقیق خدمت بخوانید و وعده صدور قطعی یا فوری را جای بررسی رسمی نگذارید.'),
  ('قدم بعدی','ابتدا مسیر مناسب را از لینک‌های پایین صفحه پیدا کنید. اگر درباره نوع درخواست یا مدارک پرسش دارید، خلاصه هدف و تاریخ احتمالی سفر را آماده کنید. اطلاعات حساس را تنها پس از روشن‌شدن کانال و مسئول دریافت ارسال کنید.') ]},
 }
+from destinations_extra import DESTINATIONS as EXTRA_DESTINATIONS, SOURCES as EXTRA_SOURCES
+SOURCES.update(EXTRA_SOURCES)
+DESTINATIONS.update(EXTRA_DESTINATIONS)
+
 PAGES = {}
 def page(slug,title,intro,sections,kind='article',sources=()):
  PAGES[slug]={'title':title,'intro':intro,'sections':sections,'kind':kind,'sources':list(sources)}

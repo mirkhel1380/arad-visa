@@ -1,0 +1,1 @@
+window.ARAD_DESTINATIONS={"uae": "امارات", "schengen": "کشورهای شنگن", "uk": "بریتانیا", "canada": "کانادا", "china": "چین", "india": "هند", "australia": "استرالیا", "turkey": "ترکیه", "netherlands": "هالند (هلند)", "germany": "جرمنی (آلمان)", "portugal": "پرتگال", "france": "فرانسه", "brazil": "برزیل"};

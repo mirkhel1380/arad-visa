@@ -28,7 +28,7 @@ function startDialog(title) { dialogTitle.textContent=title;dialogBody.replaceCh
 function localLink(parent, text, path, outline=false) {
   const a=node('a',text,parent);a.href=new URL(path,rootURL).href;a.className='button'+(outline?' outline':'');return a;
 }
-const destinations={uae:'امارات',schengen:'کشورهای شنگن',uk:'بریتانیا',canada:'کانادا',china:'چین',india:'هند'};
+const destinations=window.ARAD_DESTINATIONS||{};
 const types={tourist:'گردشگری و دیدار',study:'تحصیلی',work:'کاری و تجاری',transit:'ترانزیت'};
 const finder=document.querySelector('#visa-finder');
 if(finder) {
@@ -42,6 +42,7 @@ if(finder) {
     startDialog('راهنمای قدم بعدی شما');
     node('p','مقصد: '+destinations[d]+' | هدف: '+(types[t]||'نیاز به مقایسه مسیرها'));
     node('p',n==='iran'?'راهنما با تمرکز بر متقاضیان ایرانی نوشته شده است. نوع گذرنامه و محل اقامت نیز باید در مرجع رسمی بررسی شود.':'تمرکز این سایت بر متقاضیان ایرانی است؛ شرایط تابعیت دیگر را از مرجع رسمی مقصد جداگانه بررسی کنید.');
+    if(d==='turkey'&&n==='iran'&&(t==='tourist'||t==='unsure')) node('p','طبق منبع رسمی ترکیه، دارندگان پاسپورت ایرانی برای سفر تا ۹۰ روز معافیت ویزا دارند؛ شرایط هدف سفر و اعتبار پاسپورت را در راهنمای ترکیه بخوانید.');
     node('p',t==='study'||t==='work'?'راهنمای مقصد یک معرفی عمومی است؛ برای تحصیل یا کار، بخش ویژه همان هدف را در سایت رسمی مقصد بخوانید.':t==='transit'?'توقف فرودگاهی، دریافت دوباره بار و عبور از کنترل مرزی ممکن است مسیر جدا داشته باشند.': 'در راهنمای مقصد، مسیر عمومی، پرسش‌های آماده‌سازی و لینک‌های رسمی را می‌بینید.');
     const list=node('ul','');
     ['هدف و مدت سفر را دقیق مشخص کنید.','دستور و فهرست مدارک همان مرجع را بخوانید.','هزینه و شرایط خدمات را پیش از سفارش جدا بپرسید.'].forEach(t=>node('li',t,list));
